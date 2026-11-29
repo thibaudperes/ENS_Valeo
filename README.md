@@ -1,5 +1,8 @@
 # Valeo : contrôle qualité visuel et détection de dérive
 
+[![CI](https://github.com/thibaudperes/valeo-controle-qualite/actions/workflows/ci.yml/badge.svg)](https://github.com/thibaudperes/valeo-controle-qualite/actions/workflows/ci.yml)
+[![Licence : MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 Classer des photos de soudures prises sur une chaîne de production, et repérer celles qui ne
 ressemblent à rien de connu, à partir des données du
 [Challenge Data ENS × Valeo](https://challengedata.ens.fr/challenges/157).
