@@ -1,0 +1,12 @@
+{
+  "n_images": 1055,
+  "reponses": {
+    "GOOD": 0,
+    "Boucle plate": 47,
+    "Lift-off blanc": 72,
+    "Lift-off noir": 52,
+    "Missing": 719,
+    "Short circuit MOS": 105,
+    "Drift": 60
+  }
+}

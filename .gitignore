@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Données du challenge (non redistribuables) et tout ce qui en est tiré
+data/
+submissions/
+*.csv
+*.npy
+*.npz
+*.pkl
+*.pt
+
+# Jamais d'image, où que ce soit : seulement les figures agrégées du README
+*.png
+*.jpg
+!reports/figures/*.png
