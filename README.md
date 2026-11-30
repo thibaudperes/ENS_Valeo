@@ -230,12 +230,20 @@ l'hypothèse de 5 images anormales cachées sur 100.
 J'ajoute donc ce risque au calcul de l'étape 5. Résultat : la réponse la moins chère n'est
 plus jamais GOOD.
 
-Cette prudence a un prix. Sur la validation, qui ne contient aucune image anormale, la
-pénalité passe de 13,0 à 14,9 : les 247 pièces bonnes sont toutes déclarées en défaut, à
-100 chacune. En échange, plus aucun défaut n'est déclaré GOOD.
+**Sur la validation, cette règle fait un peu moins bien.** La pénalité passe de 13,0 à 14,9.
+C'est normal : la validation ne contient aucune image anormale. La règle y paie sa prudence
+(les 247 pièces bonnes sont déclarées en défaut, à 100 chacune) sans rien gagner en échange.
 
-C'est le bon choix pour cette métrique, où une erreur à 10 000 efface cent erreurs à 100.
-Sur une vraie chaîne, ce serait différent : toutes les pièces partiraient en recontrôle.
+**Sur le test, c'est l'inverse qui est attendu.** Lui contient des images anormales. Chaque
+pièce bonne reconnue fait gagner 100, mais chaque image anormale prise pour une pièce bonne
+fait perdre 9 000 de plus. Une seule de ces erreurs efface le gain de 90 pièces bonnes.
+
+La validation ne peut donc pas départager les deux règles : il lui manque justement les
+images qui font la différence. J'ai choisi la règle finale par ce raisonnement sur les
+coûts, pas sur son score de validation.
+
+Sur une vraie chaîne, ce choix serait différent : toutes les pièces partiraient en
+recontrôle.
 
 ## Résultats
 
