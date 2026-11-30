@@ -297,5 +297,3 @@ résultats de chaque étape. Il se lit directement sur GitHub, sans rien install
   sûres.
 - Le seuil de 0,5 % est un compromis. Plus bas, on repère plus d'images anormales, mais une
   pièce bonne déclarée Drift coûte 10 000.
-- Les données et le notebook de référence appartiennent à Valeo et au Challenge Data ENS.
-  Ils ne sont pas inclus dans ce dépôt.
