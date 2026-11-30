@@ -1,4 +1,4 @@
-"""Régression logistique et décision au coût minimum (sections 5 et 6)."""
+"""Régression logistique, réponse la moins chère et règle finale (jamais GOOD)."""
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
@@ -8,13 +8,14 @@ from sklearn.preprocessing import StandardScaler
 
 from valeo.metrique import C6, C
 
-# Part estimée de Drift parmi les images que le détecteur laisse passer (section 6.4) :
+# Part estimée de Drift parmi les images que le détecteur laisse passer :
 # environ 13 % de Drift dans le test, dont le détecteur rate environ 4 sur 10.
 # Dès que cette part dépasse environ 1,1 %, répondre GOOD n'est jamais le moins cher.
 Q_DRIFT = 0.05
 
 
 def nouveau_modele():
+    """StandardScaler puis régression logistique, sur les vecteurs DINOv2."""
     return make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
 
 
@@ -29,7 +30,7 @@ def cout_minimum(probas: np.ndarray) -> np.ndarray:
 
 
 def jamais_good(probas: np.ndarray, q: float = Q_DRIFT) -> np.ndarray:
-    """Coût minimum avec la ligne Drift (C complète) : une part q de Drift que l'on ne voit pas.
+    """La règle finale : coût minimum sur la matrice 7 × 7, avec une part q de Drift invisible.
 
     Avec q au-dessus d'environ 1,1 %, GOOD coûte toujours plus cher qu'un défaut.
     """

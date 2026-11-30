@@ -1,4 +1,4 @@
-"""Tourner, découper et remettre à l'échelle chaque image, composant par composant (section 3)."""
+"""Tourner, découper et remettre à l'échelle chaque image, composant par composant."""
 
 from PIL import Image
 
@@ -22,16 +22,16 @@ FOND = 239  # la couleur de fond la plus fréquente
 def remettre_a_l_echelle(img: Image.Image, lib: str) -> Image.Image:
     """Rétrécir une image géante de 0,54, puis la centrer sur une toile de taille normale."""
     base = TAILLE_NORMALE[lib]
-    l, h = round(img.width * ECHELLE), round(img.height * ECHELLE)  # noqa: E741
-    petite = img.resize((l, h), Image.Resampling.BILINEAR)
+    largeur, hauteur = round(img.width * ECHELLE), round(img.height * ECHELLE)
+    petite = img.resize((largeur, hauteur), Image.Resampling.BILINEAR)
     toile = Image.new(img.mode, base, FOND)
-    toile.paste(petite, ((base[0] - l) // 2, (base[1] - h) // 2))
+    toile.paste(petite, ((base[0] - largeur) // 2, (base[1] - hauteur) // 2))
     return toile
 
 
 def aligner(img: Image.Image, lib: str) -> Image.Image:
     """Une bande verticale, fils dans le même sens, quel que soit le composant."""
     angle, boite = REGLAGES[lib]
-    if img.size != TAILLE_NORMALE[lib]:  # image géante ?
-        img = remettre_a_l_echelle(img, lib)  # → d'abord la remettre à l'échelle
+    if img.size != TAILLE_NORMALE[lib]:  # image géante : d'abord la remettre à l'échelle
+        img = remettre_a_l_echelle(img, lib)
     return img.rotate(angle, expand=True).crop(boite)

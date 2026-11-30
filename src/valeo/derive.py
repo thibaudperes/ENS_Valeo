@@ -1,4 +1,4 @@
-"""Le détecteur de Drift : distance aux 5 plus proches voisines du même composant (section 7)."""
+"""Le détecteur de Drift : distance aux 5 plus proches voisines du même composant."""
 
 import numpy as np
 from sklearn.neighbors import NearestNeighbors
@@ -11,6 +11,9 @@ QUANTILE = 0.995  # seules 0,5 % des images connues dépassent le seuil
 def distances_knn(X_ref, libs_ref, X_req, libs_req, k: int = 5) -> np.ndarray:
     """Distance cosinus moyenne de chaque image aux k plus proches images du même composant."""
     libs_ref, libs_req = np.asarray(libs_ref), np.asarray(libs_req)
+    inconnus = set(libs_req) - set(COMPOSANTS)
+    if inconnus:  # sinon leur distance resterait à 0 : jamais d'alarme
+        raise ValueError(f"composants inconnus : {sorted(inconnus)}")
     distances = np.zeros(len(X_req))
     for lib in COMPOSANTS:
         masque = libs_req == lib

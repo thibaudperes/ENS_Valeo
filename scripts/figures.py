@@ -40,15 +40,15 @@ def matrice_couts() -> None:
 
 def penalite_par_regle(r: dict) -> None:
     d = r["decisions_validation"]
-    noms = ["argmax", "toujours_missing", "cout_minimum", "jamais_good_c7"]
+    noms = ["toujours_missing", "argmax", "cout_minimum", "regle_finale"]
     etiquettes = [
-        "argmax\n(la plus probable)",
-        "toujours Missing\n(constante)",
-        "coût minimum\n(C6)",
-        "coût minimum avec Drift\n(règle C7, jamais GOOD)",
+        "Toujours Missing",
+        "Classe la plus probable",
+        "Réponse la moins chère",
+        "Règle finale, jamais GOOD",
     ]
     valeurs = [d[n]["penalite"] for n in noms]
-    fig, ax = plt.subplots(figsize=(8, 4.2))
+    fig, ax = plt.subplots(figsize=(9.5, 4.2))
     barres = ax.bar(etiquettes, valeurs, color=[GRIS, GRIS, BLEU, VERT])
     for barre, nom, valeur in zip(barres, noms, valeurs, strict=True):
         graves = d[nom]["defauts_declares_good"]
@@ -76,7 +76,9 @@ def distances_flou(r: dict) -> None:
         ax.bar(centres, comptes / comptes.sum(), width=largeur, alpha=0.6, color=couleur, label=nom)
     ax.axvline(1, color="black", linestyle="--")
     part = 100 * r["flou"]["detectees"]
-    texte = f"seuil : {part:.0f} % des images floues\nau-delà, contre 0,5 % des normales"
+    fausses = 100 * r["detecteur"]["fausses_alarmes_total"] / r["n_validation"]
+    fausses = f"{fausses:.1f}".replace(".", ",")
+    texte = f"seuil : {part:.0f} % des images floues\nau-delà, contre {fausses} % des normales"
     ax.text(1.03, ax.get_ylim()[1] * 0.85, texte, fontsize=9)
     ax.set_xlabel(
         "distance aux 5 plus proches voisines / seuil du composant (dernière barre : 3 et plus)"

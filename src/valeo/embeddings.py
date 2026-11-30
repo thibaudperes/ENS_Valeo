@@ -1,4 +1,4 @@
-"""DINOv2 gelé : une image alignée → 768 nombres (section 4).
+"""DINOv2 gelé : une image alignée → 768 nombres.
 
 torch, torchvision et transformers ne sont importés que dans ces fonctions :
 le reste du paquet (et les tests) n'en a pas besoin. `uv sync --group extraction`.
@@ -31,6 +31,7 @@ def preparer():
 
 
 def charger_dino():
+    """DINOv2 small, sur le GPU du Mac s'il est disponible."""
     import torch
     from transformers import AutoModel
 

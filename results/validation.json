@@ -34,7 +34,7 @@
       "good_declarees_defaut": 16,
       "reponses_good": 233
     },
-    "jamais_good_c7": {
+    "regle_finale": {
       "penalite": 14.920893719806763,
       "defauts_declares_good": 0,
       "good_declarees_defaut": 247,
@@ -47,7 +47,7 @@
       "reponses_good": 0
     }
   },
-  "q_drift_regle_c7": 0.05,
+  "q_drift_regle_finale": 0.05,
   "detecteur": {
     "quantile": 0.995,
     "seuils": {
@@ -70,7 +70,7 @@
     "n_images": 200,
     "detectees": 0.62,
     "declarees_good_sans_detecteur_cout_minimum": 0.08,
-    "declarees_good_sans_detecteur_c7": 0.0
+    "declarees_good_sans_detecteur_regle_finale": 0.0
   },
   "histogramme_distance_sur_seuil": {
     "bords": [

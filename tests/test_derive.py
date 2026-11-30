@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from valeo.derive import alarmes, calculer_seuils, distances_knn
 from valeo.donnees import COMPOSANTS
@@ -26,6 +27,13 @@ def test_on_ne_compare_qu_aux_images_du_meme_composant():
     proche = distances_knn(X_ref, libs_ref, requete, ["Die02"])
     loin = distances_knn(X_ref, libs_ref, requete, ["Die01"])
     assert loin[0] > 10 * proche[0]
+
+
+def test_composant_inconnu_refuse():
+    X = np.zeros((10, 8)) + 1
+    libs = np.repeat(COMPOSANTS, [4, 2, 2, 2])
+    with pytest.raises(ValueError, match="Die05"):
+        distances_knn(X, libs, X[:1], ["Die05"], k=1)
 
 
 def test_seuil_par_composant_et_alarmes():

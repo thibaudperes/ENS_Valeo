@@ -24,6 +24,7 @@ def verifier(soumission: pd.DataFrame, exemple: pd.DataFrame) -> None:
 
 
 def ecrire(dec: np.ndarray, chemin: Path, raw: Path = RAW) -> pd.DataFrame:
+    """Le fichier d'exemple, avec nos réponses dans Label ; vérifié avant et après écriture."""
     exemple = pd.read_csv(Path(raw) / EXEMPLE_CSV, index_col=0)
     soumission = exemple.assign(Label=np.asarray(dec, dtype=int))
     verifier(soumission, exemple)

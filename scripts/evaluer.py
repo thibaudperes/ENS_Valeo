@@ -1,7 +1,8 @@
-"""Les scores de validation (découpage 80 / 20 du notebook) → results/validation.json.
+"""Les scores de validation (découpage 80 / 20 stratifié) → results/validation.json.
 
-Stratégies constantes, régression logistique (argmax, coût minimum, règle C7), détecteur de
-Drift (fausses alarmes par classe) et test sur 200 images de validation floutées.
+Stratégies constantes, régression logistique (classe la plus probable, réponse la moins chère,
+règle finale), détecteur de Drift (fausses alarmes par classe) et test sur 200 images de
+validation floutées.
 """
 
 import json
@@ -14,7 +15,7 @@ from sklearn.model_selection import cross_val_score
 from valeo.classifieur import Q_DRIFT, cout_minimum, decouper, jamais_good, nouveau_modele
 from valeo.derive import QUANTILE, alarmes, calculer_seuils, distances_knn
 from valeo.donnees import CACHE, CLASSES, lire_train
-from valeo.metrique import GOOD, MISSING, penalite_moyenne, score
+from valeo.metrique import DRIFT, GOOD, MISSING, penalite_moyenne, score
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 BORDS_HISTO = np.linspace(0, 3, 61)  # distance / seuil du composant ; le seuil vaut 1
@@ -41,7 +42,7 @@ def main() -> None:
         for nom, k in [
             ("toujours_missing", MISSING),
             ("toujours_good", GOOD),
-            ("toujours_drift", 6),
+            ("toujours_drift", DRIFT),
         ]
     }
 
@@ -56,7 +57,7 @@ def main() -> None:
     regles = {
         "argmax": ypred,
         "cout_minimum": cout_minimum(probas),
-        "jamais_good_c7": jamais_good(probas),
+        "regle_finale": jamais_good(probas),
         "toujours_missing": np.full(len(ytest), MISSING),
     }
     decisions = {
@@ -96,7 +97,7 @@ def main() -> None:
         "accuracy_validation_croisee": {"moyenne": scores_cv.mean(), "ecart_type": scores_cv.std()},
         "accuracy_argmax_validation": float((ypred == ytest.values).mean()),
         "decisions_validation": decisions,
-        "q_drift_regle_c7": Q_DRIFT,
+        "q_drift_regle_finale": Q_DRIFT,
         "detecteur": {
             "quantile": QUANTILE,
             "seuils": seuils,
@@ -109,7 +110,9 @@ def main() -> None:
             "declarees_good_sans_detecteur_cout_minimum": float(
                 (cout_minimum(probas_flou) == GOOD).mean()
             ),
-            "declarees_good_sans_detecteur_c7": float((jamais_good(probas_flou) == GOOD).mean()),
+            "declarees_good_sans_detecteur_regle_finale": float(
+                (jamais_good(probas_flou) == GOOD).mean()
+            ),
         },
         "histogramme_distance_sur_seuil": {
             "bords": BORDS_HISTO.round(2).tolist(),

@@ -1,4 +1,4 @@
-"""La métrique du challenge : une matrice de coûts 7 × 7 (notebook, section 2).
+"""La métrique du challenge : une matrice de coûts 7 × 7.
 
 Ligne = vraie classe, colonne = classe prédite, dans l'ordre de donnees.CLASSES.
 """
@@ -9,6 +9,7 @@ GOOD, MISSING, DRIFT = 0, 4, 6
 
 
 def matrice_couts() -> np.ndarray:
+    """Les pénalités du classement (celles du notebook fourni par Valeo)."""
     C = np.zeros((7, 7))
     for i in range(1, 6):
         for j in range(1, 6):
@@ -33,4 +34,5 @@ def penalite_moyenne(y_vrai, y_pred) -> float:
 
 
 def score(y_vrai, y_pred) -> float:
+    """Le score du challenge : 1 − pénalité moyenne / 10 000."""
     return 1 - penalite_moyenne(y_vrai, y_pred) / 10000

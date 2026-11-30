@@ -1,4 +1,4 @@
-"""Lecture des fichiers du challenge (notebook, sections 1 et 8)."""
+"""Lecture des fichiers du challenge."""
 
 from pathlib import Path
 

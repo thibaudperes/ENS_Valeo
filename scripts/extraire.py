@@ -41,13 +41,15 @@ def main() -> None:
         chemins = [RAW / "input_test" / n for n in df_test["filename"]]
         np.save(FICHIERS["test"], extraire(chemins, df_test["lib"].tolist()))
 
+    index_val = index_validation(df)
+    if not FICHIERS["index_val"].exists():
+        np.save(FICHIERS["index_val"], index_val)
+
     # Le faux Drift : 200 images de VALIDATION floutées (le kNN ne connaît pas leur version nette).
     if not (FICHIERS["flou"].exists() and FICHIERS["index_flou"].exists()):
-        index_val = index_validation(df)
         choix = np.random.default_rng(0).choice(index_val, N_FLOU, replace=False)
         chemins = [RAW / "input_train" / df.loc[k, "filename"] for k in choix]
         X_flou = extraire(chemins, df.loc[choix, "lib"].tolist(), flou=True)
-        np.save(FICHIERS["index_val"], index_val)
         np.save(FICHIERS["index_flou"], choix)
         np.save(FICHIERS["flou"], X_flou)
     print("cache complet :", cache_complet())

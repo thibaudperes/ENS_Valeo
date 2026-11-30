@@ -1,7 +1,7 @@
-"""La soumission (section 8) → submissions/soumission.csv (non versionné).
+"""La soumission → submissions/soumission.csv (non versionné) et results/soumission.json.
 
 Classifieur réentraîné sur tout le train, détecteur calibré sur la validation 80 / 20,
-règle C7 (jamais GOOD), puis Drift là où le détecteur sonne.
+règle finale (jamais GOOD), puis Drift là où le détecteur sonne.
 """
 
 import json
@@ -24,7 +24,7 @@ def main() -> None:
     X_test = np.load(CACHE / "embeddings_test.npy")
     assert len(X) == len(df) and len(X_test) == len(df_test)
 
-    # Les seuils viennent de la validation 80 / 20, comme dans le notebook
+    # Les seuils viennent de la validation 80 / 20, comme dans scripts/evaluer.py
     Xtrain, Xtest, ytrain, ytest = decouper(X, df["y"])
     libs_train = df.loc[ytrain.index, "lib"].values
     libs_val = df.loc[ytest.index, "lib"].values
@@ -34,7 +34,7 @@ def main() -> None:
     drift = alarmes(distances_knn(Xtrain, libs_train, X_test, libs_t), libs_t, seuils)
 
     model = nouveau_modele().fit(X, df["y"])  # le classifieur réentraîné sur TOUT le train
-    dec = jamais_good(model.predict_proba(X_test))  # règle C7 : jamais GOOD
+    dec = jamais_good(model.predict_proba(X_test))  # règle finale : jamais GOOD
     dec[drift] = DRIFT  # le détecteur a priorité
 
     ecrire(dec, RACINE / "submissions" / "soumission.csv")

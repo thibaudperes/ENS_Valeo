@@ -12,7 +12,7 @@ def test_cases_de_la_matrice():
     assert C6.shape == (6, 6)
 
 
-def test_mini_exemple_du_cours():
+def test_penalite_moyenne_sur_trois_images():
     # Missing → Missing (0), GOOD → Missing (100), Lift-off blanc → GOOD (10 000)
     assert penalite_moyenne([4, 0, 2], [4, 4, 0]) == pytest.approx(10100 / 3)
 
