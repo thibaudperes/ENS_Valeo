@@ -264,6 +264,22 @@ floue n'ait servi à le régler.
 
 ![Distances aux voisines : images normales et floutées](reports/figures/c_distances_flou.png)
 
+**Comment lire ce graphique.** Chaque composant a son propre seuil. Je divise chaque
+distance par le seuil de son composant : pour les quatre composants, le seuil vaut alors 1.
+C'est la ligne pointillée. À gauche de la ligne, l'image est déclarée normale. À droite,
+elle est déclarée Drift. La hauteur d'une barre donne la part des images de cette couleur.
+
+En bleu, les 1 656 images de validation. Presque toutes sont loin à gauche. Le seuil vise
+0,5 % d'images au-delà, et en pratique 0,7 % le dépassent.
+
+En orange, 200 de ces images, floutées. Elles sont bien plus loin des images connues :
+62 % passent à droite de la ligne. Les 38 % restantes ne sont pas détectées.
+
+Pourquoi ne pas placer la ligne plus à gauche, pour attraper plus d'images floues ? Elle
+accuserait aussi plus d'images normales, et chaque fausse alarme coûte au moins 1 000,
+jusqu'à 10 000 pour une pièce bonne. Je préfère rater quelques images floues : elles
+passent ensuite par la règle finale, qui ne répond jamais GOOD.
+
 Pour la soumission, le modèle est réentraîné sur toutes les images d'entraînement, puis
 appliqué aux 1 055 images du test. 60 sont déclarées Drift, et aucune n'est déclarée GOOD.
 
