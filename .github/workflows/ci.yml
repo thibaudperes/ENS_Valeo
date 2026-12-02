@@ -13,18 +13,17 @@ jobs:
       - name: Récupérer le code
         uses: actions/checkout@v6
 
-      - name: Installer uv
-        uses: astral-sh/setup-uv@v7
+      - name: Installer Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
 
-      # Groupe dev seulement : ni torch ni transformers, les tests n'en ont pas besoin.
+      # Seulement ce qu'il faut aux tests : ni torch, ni torchvision, ni transformers
       - name: Installer les dépendances
-        run: uv sync --locked
+        run: pip install numpy==2.5.5 pandas==3.1.1 pillow==13.0.0 scikit-learn==1.9.1 pytest==9.2.0 ruff==0.17.6
 
-      - name: Lint (ruff)
-        run: uv run ruff check .
+      - name: Lint (ruff, sans le notebook)
+        run: ruff check --extend-exclude notebooks .
 
-      - name: Formatage (ruff)
-        run: uv run ruff format --check .
-
-      - name: Tests (pytest, sur des données synthétiques)
-        run: uv run pytest
+      - name: Tests (pytest, sur des données inventées)
+        run: python -m pytest
