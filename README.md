@@ -1,5 +1,7 @@
 # Valeo – Contrôle qualité visuel et détection d'images anormales
 
+2ᵉ place au classement de l’ENS Challenge Valeo. 
+
 [![CI](https://github.com/thibaudperes/valeo-controle-qualite/actions/workflows/ci.yml/badge.svg)](https://github.com/thibaudperes/valeo-controle-qualite/actions/workflows/ci.yml)
 [![Licence : MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
